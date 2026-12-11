@@ -1,0 +1,6 @@
+{
+  "name": "Kredit Motor",
+  "description": "Aplikasi manajemen kredit sepeda motor offline dengan data petugas, motor, kreditor, pengajuan kredit, kalkulator angsuran bunga flat, dan laporan keuangan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

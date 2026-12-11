@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Kredit Motor</string>
+    <string name="app_subtitle">Sistem Pembiayaan &amp; Angsuran</string>
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_pengajuan">Pengajuan</string>
+    <string name="nav_kalkulator">Kalkulator</string>
+    <string name="nav_laporan">Laporan</string>
+    <string name="menu_petugas">Data Petugas</string>
+    <string name="menu_motor">Data Motor</string>
+    <string name="menu_kreditor">Data Kreditor</string>
+    <string name="menu_pengajuan">Pengajuan Kredit</string>
+    <string name="menu_kalkulator">Kalkulator Angsuran</string>
+    <string name="menu_laporan">Laporan Keuangan</string>
+    <string name="btn_simpan">Simpan</string>
+    <string name="btn_batal">Batal</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="btn_ubah">Ubah</string>
+    <string name="btn_muat_contoh">Muat Data Contoh</string>
+    <string name="msg_konfirmasi_hapus">Data yang dihapus tidak dapat dikembalikan.</string>
+</resources>
