@@ -10,10 +10,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.rounded.Assignment
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,6 +50,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.ui.screens.AboutScreen
 import com.example.ui.screens.BerandaScreen
 import com.example.ui.screens.KalkulatorScreen
 import com.example.ui.screens.KreditorScreen
@@ -66,6 +69,7 @@ object AppRoutes {
   const val PENGAJUAN_DETAIL = "pengajuan_detail/{id}"
   const val KALKULATOR = "kalkulator"
   const val LAPORAN = "laporan"
+  const val ABOUT = "about"
 
   fun pengajuanDetail(id: Long): String = "pengajuan_detail/$id"
 }
@@ -106,6 +110,13 @@ private val topLevelDestinations = listOf(
     selectedIcon = Icons.Rounded.ReceiptLong,
     unselectedIcon = Icons.Outlined.ReceiptLong,
     testTag = "nav_laporan",
+  ),
+  TopLevelDestination(
+    route = AppRoutes.ABOUT,
+    label = "About",
+    selectedIcon = Icons.Rounded.Info,
+    unselectedIcon = Icons.Outlined.Info,
+    testTag = "nav_about",
   ),
 )
 
@@ -187,6 +198,7 @@ fun KreditMotorApp(viewModel: KreditViewModel) {
               AppRoutes.PENGAJUAN -> "Data Pengajuan Kredit"
               AppRoutes.KALKULATOR -> "Kalkulator Angsuran"
               AppRoutes.LAPORAN -> "Laporan Keuangan"
+              AppRoutes.ABOUT -> "About"
               else -> "Kredit Motor"
             }
             CenterAlignedTopAppBar(
@@ -249,6 +261,7 @@ fun KreditMotorApp(viewModel: KreditViewModel) {
                 onNavigatePengajuan = { navigateTopLevel(AppRoutes.PENGAJUAN) },
                 onNavigateKalkulator = { navigateTopLevel(AppRoutes.KALKULATOR) },
                 onNavigateLaporan = { navigateTopLevel(AppRoutes.LAPORAN) },
+                onNavigateAbout = { navigateTopLevel(AppRoutes.ABOUT) },
                 onOpenPengajuanDetail = { id ->
                   navController.navigate(AppRoutes.pengajuanDetail(id))
                 },
@@ -349,6 +362,10 @@ fun KreditMotorApp(viewModel: KreditViewModel) {
                 },
                 onDeleteTransaksi = viewModel::deleteTransaksi,
               )
+            }
+
+            composable(AppRoutes.ABOUT) {
+              AboutScreen()
             }
           }
         }

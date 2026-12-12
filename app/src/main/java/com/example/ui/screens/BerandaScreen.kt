@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.Assignment
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.Dataset
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.TwoWheeler
@@ -91,6 +92,7 @@ fun BerandaScreen(
   onNavigatePengajuan: () -> Unit,
   onNavigateKalkulator: () -> Unit,
   onNavigateLaporan: () -> Unit,
+  onNavigateAbout: () -> Unit,
   onOpenPengajuanDetail: (Long) -> Unit,
   onMuatDataContoh: () -> Unit,
   modifier: Modifier = Modifier,
@@ -276,6 +278,57 @@ fun BerandaScreen(
                 }
               }
             }
+          }
+        }
+      }
+
+      item {
+        FintechCard(
+          onClick = onNavigateAbout,
+          modifier = Modifier.testTag("menu_about"),
+        ) {
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            Box(
+              modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(NavyContainer),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.Info,
+                contentDescription = "About",
+                tint = NavyPrimary,
+                modifier = Modifier.size(24.dp),
+              )
+            }
+            Column(
+              modifier = Modifier.weight(1f),
+              verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+              Text(
+                text = "About",
+                style = MaterialTheme.typography.titleSmall,
+              )
+              Text(
+                text = "Produksi Sekolah Tinggi Elektronika dan Komputer (STEKOM) Semarang",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+              )
+            }
+            Icon(
+              imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+              contentDescription = "Buka menu About",
+              tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
           }
         }
       }

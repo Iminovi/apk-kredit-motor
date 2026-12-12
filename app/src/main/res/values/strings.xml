@@ -11,6 +11,10 @@
     <string name="menu_pengajuan">Pengajuan Kredit</string>
     <string name="menu_kalkulator">Kalkulator Angsuran</string>
     <string name="menu_laporan">Laporan Keuangan</string>
+    <string name="menu_about">About</string>
+    <string name="about_production_label">PRODUKSI</string>
+    <string name="about_production_institution">Sekolah Tinggi Elektronika dan Komputer (STEKOM) Semarang</string>
+    <string name="about_production_short">STEKOM Semarang</string>
     <string name="btn_simpan">Simpan</string>
     <string name="btn_batal">Batal</string>
     <string name="btn_hapus">Hapus</string>
